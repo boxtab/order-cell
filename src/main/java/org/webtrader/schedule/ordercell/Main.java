@@ -15,17 +15,14 @@ public class Main
 
         while (true)
         {
-            try
-            {
+            try {
                 App app = new App();
                 app.start();
 
                 LogConsole.print( "Application stopped unexpectedly. Restarting..." );
                 backoff.increaseAttempt();
                 backoff.sleep();
-            }
-            catch ( Exception e )
-            {
+            } catch ( Exception e ) {
                 Log.write( "Startup failure: " + e.getMessage() );
                 backoff.increaseAttempt();
                 backoff.sleep();
